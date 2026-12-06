@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0"><channel><title>t</title>
+<item><title>Uno</title><link>http://x.com/1</link>
+<description>&lt;p&gt;Hola &lt;b&gt;mundo&lt;/b&gt;&lt;/p&gt;</description>
+<pubDate>Sun, 06 Dec 2026 09:00:00 GMT</pubDate></item>
+<item><title>Dos</title><link>http://x.com/2</link><description>texto dos</description>
+<pubDate>Sat, 05 Dec 2026 09:00:00 GMT</pubDate></item>
+<item><title>Tres sin fecha</title><link>http://x.com/3</link><description>tres</description></item>
+</channel></rss>
