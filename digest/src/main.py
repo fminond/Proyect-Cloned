@@ -49,8 +49,9 @@ def run(now: datetime, hours: int, dry_run: bool, env: Mapping[str, str], deps: 
             attempted += 1
             label = env.get("GMAIL_LABEL") or DEFAULT_LABEL
             try:
-                items = items + deps.fetch_newsletters(user, pw, label, now - timedelta(hours=hours))
-            except Exception:
+                items = deps.fetch_newsletters(user, pw, label, now - timedelta(hours=hours)) + items
+            except Exception as exc:
+                print(f"[gmail] {type(exc).__name__}: {exc}", file=sys.stderr)
                 failed.append(f"gmail:{label}")
 
         items = dedupe(within_window(items, now, hours))
@@ -70,6 +71,7 @@ def run(now: datetime, hours: int, dry_run: bool, env: Mapping[str, str], deps: 
         deliver(summary.text + "\n\n—\n" + "\n".join(footer))
         return 0
     except Exception as exc:
+        print(f"[error] {type(exc).__name__}: {exc}", file=sys.stderr)
         try:
             deliver(f"⚠️ Diario falló: {type(exc).__name__}")
         except Exception:

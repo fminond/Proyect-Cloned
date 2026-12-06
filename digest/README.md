@@ -30,13 +30,13 @@ Diseño: `docs/superpowers/specs/2026-12-06-ia-digest-design.md`.
   "Fuentes caídas". Alternativas: sacarla de `config/sources.yml` o usar la API oficial de Reddit.
 - GitHub **desactiva los cron tras 60 días sin actividad** en el repo. Si un día no llega el diario, revisá la pestaña Actions.
 - El cron puede demorarse algunos minutos. Está en UTC: ajustá `0 10 * * *` si cambia tu zona.
-- Si llega "⚠️ Diario falló", el job quedó en rojo en Actions con el detalle.
+- Si llega "⚠️ Diario falló", el job quedó en rojo en Actions y el log trae el detalle del error (sin secretos).
 - Costo: cada corrida informa `Tokens: entrada/salida` al pie; con eso calculás el costo real con el precio actual del modelo.
 
 ## Personalizar
 
 - Fuentes: `config/sources.yml`. Prompt del "Editor en Jefe": `config/prompt.md`.
-- Modelo: variable `DIGEST_MODEL` (por defecto `claude-haiku-5-5`). Ventana: `--hours N`.
+- Modelo: variable de repositorio `DIGEST_MODEL` (Settings → Secrets and variables → Actions → Variables; igual `GMAIL_LABEL` para otra etiqueta) (por defecto `claude-haiku-5-5`). Ventana: `--hours N`.
 - Local: `cd digest && pip install -r requirements.txt && python -m pytest -q`;
   `python -m src.main --dry-run` (con las variables de entorno necesarias).
 - Mover a otro repo: copiá `digest/` y `.github/workflows/digest.yml`; no depende de nada más.

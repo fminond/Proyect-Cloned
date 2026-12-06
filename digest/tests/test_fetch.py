@@ -69,3 +69,9 @@ def test_fetch_all_treats_unparseable_feed_as_failed():
         [Source("junk", "http://j/rss")], get=lambda u, **k: Resp(200, b"<html>no feed</html>")
     )
     assert items == [] and failed == ["junk"]
+
+
+def test_fetch_all_logs_failure_detail(capsys):
+    fetch_all([Source("bad", "http://bad/rss")], get=lambda u, **k: Resp(403, b""))
+    err = capsys.readouterr().err
+    assert "bad" in err and "403" in err

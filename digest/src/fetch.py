@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import calendar
+import sys
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 
@@ -54,6 +55,7 @@ def fetch_all(sources: list[Source], get=requests.get) -> tuple[list[Item], list
     with ThreadPoolExecutor(max_workers=8) as pool:
         for s, got, err in pool.map(one, sources):
             if err is not None:
+                print(f"[fuente caída] {s.name}: {type(err).__name__}: {err}", file=sys.stderr)
                 failed.append(s.name)
             items.extend(got)
     return items, failed

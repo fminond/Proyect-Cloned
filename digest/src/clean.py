@@ -62,7 +62,7 @@ def build_block(items: list[Item], max_chars: int = 60000, per_item_chars: int =
         chunk = _format(i, per_item_chars)
         added = len(chunk) + (1 if chunks else 0)  # "\n" entre ítems
         if total + added > max_chars:
-            break
+            continue
         chunks.append(chunk)
         total += added
     return "\n".join(chunks)

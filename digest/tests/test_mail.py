@@ -50,7 +50,7 @@ class FakeIMAP:
 
 def run(messages, **kw):
     fake = FakeIMAP(messages, **kw)
-    items = fetch_newsletters("u@g.com", "pw", "IA-Digest", SINCE, imap_factory=lambda host: fake)
+    items = fetch_newsletters("u@g.com", "pw", "IA-Digest", SINCE, imap_factory=lambda host, **kw: fake)
     return fake, items
 
 
@@ -90,3 +90,26 @@ def test_filters_by_since():
 def test_missing_label_raises_clear_error():
     with pytest.raises(RuntimeError, match="IA-Digest"):
         run([], label_exists=False)
+
+
+def test_one_malformed_message_does_not_drop_the_rest():
+    now = datetime(2026, 12, 6, 7, 0, tzinfo=timezone.utc)
+    bad = (
+        b"From: x@y.com\r\nSubject: roto\r\nDate: " + format_datetime(now).encode() + b"\r\n"
+        b"MIME-Version: 1.0\r\nContent-Type: text/plain; charset=charset-inexistente\r\n"
+        b"Content-Transfer-Encoding: 8bit\r\n\r\ncuerpo \xff\xfe"
+    )
+    good = make_msg("bueno", now, plain="ok")
+    _, items = run([bad, good])
+    assert [i.title for i in items][-1] == "bueno"
+
+
+def test_imap_connection_uses_timeout():
+    seen = {}
+
+    def factory(host, **kw):
+        seen.update(kw)
+        return FakeIMAP([])
+
+    fetch_newsletters("u", "p", "IA-Digest", SINCE, imap_factory=factory)
+    assert seen == {"timeout": 30}

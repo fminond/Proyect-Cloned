@@ -137,3 +137,29 @@ def test_missing_telegram_config_returns_1_without_sending(capsys):
     code = run(NOW, 24, False, {}, r.deps())
     assert code == 1 and r.sent == [] and r.summarize_calls == []
     assert "TELEGRAM" in capsys.readouterr().err
+
+
+def test_llm_failure_detail_goes_to_stderr(capsys):
+    r = Rec(summarize_exc=RuntimeError("boom detalle"))
+    run(NOW, 24, False, ENV, r.deps())
+    assert "boom detalle" in capsys.readouterr().err
+
+
+def test_imap_failure_detail_goes_to_stderr(capsys):
+    r = Rec(mail_exc=RuntimeError("login fail detalle"))
+    run(NOW, 24, False, GMAIL_ENV, r.deps())
+    assert "login fail detalle" in capsys.readouterr().err
+
+
+def test_newsletters_come_before_feed_items_in_block():
+    mail = Item("Rundown", "EdicionMail", "", "contenido", NOW - timedelta(hours=1))
+    r = Rec(mail=[mail])
+    run(NOW, 24, False, GMAIL_ENV, r.deps())
+    block = r.summarize_calls[0][0]
+    assert block.index("EdicionMail") < block.index("Noticia")
+
+
+def test_empty_env_overrides_fall_back_to_defaults():
+    r = Rec(mail=[])
+    run(NOW, 24, False, {**GMAIL_ENV, "DIGEST_MODEL": "", "GMAIL_LABEL": ""}, r.deps())
+    assert r.summarize_calls[0][2] == "claude-haiku-5-5"

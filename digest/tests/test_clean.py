@@ -52,3 +52,10 @@ def test_build_block_respects_max_chars_and_whole_items():
 def test_build_block_truncates_long_item():
     block = build_block([item(text="y" * 5000)], max_chars=10000, per_item_chars=200)
     assert block.count("y") == 200
+
+
+def test_build_block_skips_oversized_item_but_keeps_later_ones():
+    big = item("BIG", url="http://a.com/big", text="z" * 1000)
+    small = item("SMALL", url="http://a.com/small", text="s")
+    block = build_block([big, small], max_chars=300, per_item_chars=1000)
+    assert "SMALL" in block and "BIG" not in block
