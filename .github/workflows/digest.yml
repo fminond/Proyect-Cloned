@@ -1,0 +1,45 @@
+name: Diario Técnico Matutino
+
+on:
+  schedule:
+    - cron: "0 10 * * *" # 10:00 UTC = 07:00 Argentina (UTC-3, sin horario de verano)
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Probar sin enviar a Telegram"
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: digest
+  cancel-in-progress: false
+
+jobs:
+  digest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: digest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: digest/requirements.txt
+      - run: pip install -r requirements.txt
+      - name: Tests (solo en corridas manuales)
+        if: github.event_name == 'workflow_dispatch'
+        run: python -m pytest -q
+      - name: Generar y enviar el diario
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          GMAIL_USER: ${{ secrets.GMAIL_USER }}
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+        run: python -m src.main ${{ inputs.dry_run && '--dry-run' || '' }}
