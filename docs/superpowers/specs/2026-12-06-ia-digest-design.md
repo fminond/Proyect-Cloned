@@ -1,6 +1,6 @@
 # Diario Técnico Matutino (IA / Robótica / Edge AI) — Diseño
 
-Fecha: 2026-12-06 · Estado: pendiente de aprobación
+Fecha: 2026-12-06 · Estado: aprobado por el usuario (newsletters: opción A; horario 07:00 AR confirmado por omisión)
 
 ## 1. Intención y por qué
 
@@ -88,7 +88,7 @@ por variable de entorno sin tocar código.
 
 **Idioma de salida de enlaces:** siempre el enlace directo original.
 
-## 6. Newsletters (decisión pendiente → ver preguntas)
+## 6. Newsletters (decidido por el usuario: opción A, IMAP)
 
 El plan original usaba la API de Gmail. En un job desatendido tiene un problema real: con OAuth en
 modo "testing" el refresh token **vence a los 7 días**. Alternativas:
