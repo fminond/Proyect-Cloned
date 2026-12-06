@@ -1,0 +1,13 @@
+# Fuentes del diario. Agregá/quitá libremente. max_items = tope por fuente.
+sources:
+  - {name: "r/LocalLLaMA", url: "https://www.reddit.com/r/LocalLLaMA/.rss"}
+  - {name: "r/robotics", url: "https://www.reddit.com/r/robotics/.rss"}
+  - {name: "r/ROS", url: "https://www.reddit.com/r/ROS/.rss"}
+  - {name: "r/n8n", url: "https://www.reddit.com/r/n8n/.rss"}
+  - {name: "r/EdgeAI", url: "https://www.reddit.com/r/EdgeAI/.rss"}
+  - {name: "Hacker News (>=50 pts, IA/robótica)", url: "https://hnrss.org/newest?points=50&q=AI+OR+LLM+OR+robotics+OR+%22edge+AI%22"}
+  - {name: "NVIDIA Developer Blog", url: "https://developer.nvidia.com/blog/feed"}
+  - {name: "Hugging Face Blog", url: "https://huggingface.co/blog/feed.xml"}
+  - {name: "ROS Discourse", url: "https://discourse.openrobotics.org/latest.rss"}
+  - {name: "arXiv cs.RO", url: "http://export.arxiv.org/rss/cs.RO", max_items: 10}
+  - {name: "arXiv cs.AI", url: "http://export.arxiv.org/rss/cs.AI", max_items: 10}
